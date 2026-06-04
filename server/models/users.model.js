@@ -6,6 +6,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    phone: {
+        type: Number,
+        required: true
+    },
 
     email: {
         type: String,
@@ -26,6 +30,32 @@ const userSchema = new mongoose.Schema({
         type: Boolean,
         default: false
     },
+    authTokens: {
+        userRegisteration: {
+            otp: {
+                type: Number,
+                required: true,
+                default: null
+            },
+            expires: {
+                type: String,
+                required: true,
+                default: null
+            }
+        },
+        passwordReset: {
+            otp: {
+                type: Number,
+                required: true,
+                default: null
+            },
+            expires: {
+                type: String,
+                required: true,
+                default: null
+            }
+        }
+    }
 },
     {
         timestamps: true
