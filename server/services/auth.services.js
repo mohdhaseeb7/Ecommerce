@@ -1,9 +1,9 @@
 import {comparePassword, hashPassword} from "../utils/bcrypt.js";
-import User from "../models/user.model.js";
+import User from '../models/users.model.js'
 
 export const validatePassword = async(userId, password) => {
-    const user = User.findById(userId)
-    const isMatch = comparePassword(password, user.password)
+    const user = await User.findById(userId)
+    const isMatch = await comparePassword(password, user.password)
     return isMatch
 }
 
