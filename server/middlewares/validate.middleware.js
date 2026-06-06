@@ -1,6 +1,6 @@
 export const validate = (schema) => {
     return (req, res, next) => {
-        const result = schema.safeParse(req.body)
+        const result = schema.safeParse(req.user)
         
         if(!result.success){
             res.status(400).send({
