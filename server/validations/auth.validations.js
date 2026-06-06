@@ -1,7 +1,8 @@
 import {z} from 'zod'
 
 export const registerSchema = z.object({
-    name: z.string().min(3, 'Name must be atleast 3 characters'),
+    fullname: z.string().min(3, 'Name must be atleast 3 characters'),
+    phone: z.string().min(10, 'Phone number must be atleast 10 characters'),
     email: z.string().email('Invalid email'),
     password: z.string().min(8, 'Password must be atleast 8 characters')
 })
@@ -13,7 +14,7 @@ export const loginSchema = z.object({
 
 export const verifyEmailSchema = z.object({
     email: z.string().email('Invalid email'),
-    verificationCode: z.string().length(6, 'Verification code must be 6 characters')
+    otp: z.string().length(6, 'Verification code must be 6 characters')
 })
 
 export const forgotPasswordSchema = z.object({
