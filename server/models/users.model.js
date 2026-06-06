@@ -2,12 +2,12 @@ import mongoose from 'mongoose'
 
 const userSchema = new mongoose.Schema({
 
-    name: {
+    fullname: {
         type: String,
         required: true
     },
     phone: {
-        type: Number,
+        type: String,
         required: true
     },
 
@@ -26,35 +26,32 @@ const userSchema = new mongoose.Schema({
         default: 'user',
         enum: ['admin', 'user']
     },
-    isVerified: {
-        type: Boolean,
-        default: false
-    },
     authTokens: {
-        userRegisteration: {
+        userRegistration: {
             otp: {
-                type: Number,
-                required: true,
+                type: String,
                 default: null
             },
             expires: {
                 type: String,
-                required: true,
                 default: null
             }
         },
         passwordReset: {
             otp: {
-                type: Number,
-                required: true,
+                type: String,
                 default: null
             },
             expires: {
                 type: String,
-                required: true,
                 default: null
             }
         }
+    },
+    status: {
+        type: String,
+        enum: ['active', 'inactive', 'pending'],
+        default: 'pending'
     }
 },
     {

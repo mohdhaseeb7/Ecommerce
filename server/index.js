@@ -1,14 +1,19 @@
 import express from 'express'
 import dbCOnnect from './utils/dbConnect.js'
+import authRouter from './routes/authroutes.js'
+import dotenv from 'dotenv'
+import cookieParser from 'cookie-parser'
+
+dotenv.config()
+const PORT = process.env.PORT 
 
 const app = express()
+app.use(cookieParser())
 
 app.use(express.json())
 
-app.get('/', (req, res) => {
-    res.send('server is running')
-})
+app.use('/api/auth/',authRouter)
 
-app.listen(3000, () => {
-    console.log('server is running');
+app.listen(PORT, () => {
+    console.log(`server is running on port ${PORT}`);
 })
