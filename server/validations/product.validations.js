@@ -1,4 +1,4 @@
-import z from 'zod'
+import {z} from 'zod'
 
 export const createProductSchema = z.object({
     name: z.string().min(3, 'Name must be atleast 3 characters'),
@@ -15,3 +15,4 @@ export const updateProductSchema = z.object({
     category: z.string().min(3, 'Category must be atleast 3 characters').optional(),
     stock: z.number().int().nonnegative('Stock must be a non-negative integer').optional()
 }) 
+
