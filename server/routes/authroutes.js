@@ -9,7 +9,7 @@ const authRouter = express.Router()
 authRouter.post('/register',validate(registerSchema), registerMiddleware, register)
 authRouter.post('/register/verify', validate(verifyEmailSchema), validateUserRegistration)
 authRouter.post('/login',validate(loginSchema), loginMiddleware, login)
-authRouter.use(authMiddleware)
+
 
 authRouter.use((req, res) => {
     res.send({
