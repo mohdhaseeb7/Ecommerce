@@ -1,6 +1,6 @@
-import {createProduct, deleteProduct, getAllProducts, getProductById, updateProduct} from "../services/product.services.js";
+import { createProduct, deleteProduct, getAllProducts, getProductById, updateProduct } from "../services/product.services.js";
 
-export const createProductController = async(req, res) => {
+export const createProductController = async (req, res) => {
     try {
         const product = await createProduct(req.validatedData)
         console.log(req.validatedData);
@@ -16,11 +16,11 @@ export const createProductController = async(req, res) => {
     }
 }
 
-export const updateProductController = async(req, res) => {
+export const updateProductController = async (req, res) => {
     try {
         const id = req.params.id
         console.log(id);
-        const product = await updateProduct({id, ...req.validatedData})
+        const product = await updateProduct({ id, ...req.validatedData })
         console.log(product)
         res.status(200).json({
             success: true,
@@ -34,8 +34,7 @@ export const updateProductController = async(req, res) => {
     }
 }
 
-
-export const getAllProductsController = async(req, res) => {
+export const getAllProductsController = async (req, res) => {
     try {
         const products = await getAllProducts()
         res.status(200).json({
@@ -50,7 +49,7 @@ export const getAllProductsController = async(req, res) => {
     }
 }
 
-export const getProductByIdController = async(req, res) => {
+export const getProductByIdController = async (req, res) => {
     try {
         const product = await getProductById(req.params.id)
         res.status(200).json({
@@ -65,7 +64,7 @@ export const getProductByIdController = async(req, res) => {
     }
 }
 
-export const deleteProductController = async(req, res) => {
+export const deleteProductController = async (req, res) => {
     try {
         const product = await deleteProduct(req.params.id)
         console.log(product);
@@ -79,4 +78,4 @@ export const deleteProductController = async(req, res) => {
             message: error
         })
     }
-}   
+}

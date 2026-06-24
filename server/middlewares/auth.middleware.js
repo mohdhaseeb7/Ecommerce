@@ -6,7 +6,8 @@ import { loginSchema, registerSchema } from "../validations/auth.validations.js"
 
 export const registerMiddleware = async (req, res, next) => {
     try {
-        const { fullname, phone, email, password } = req.validatedData
+        const {fullname, phone, email, password}  = req.validatedData
+        console.log(fullname);
 
         const existingUser = await findUserByEmail(email)
 
@@ -45,6 +46,7 @@ export const loginMiddleware = async (req, res, next) => {
                 message: 'User not verified yet'
             })
         }
+        
         const isValid = await validatePassword(user._id, password)
 
         if (!isValid) {

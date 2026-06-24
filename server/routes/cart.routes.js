@@ -10,7 +10,7 @@ cartRouter.post('/:id', validate(addToCartSchema), addToCartController)
 cartRouter.delete('/delete/:id', removeFromCartController)
 cartRouter.put('/reduce/:id', reduceQuantityController)
 
-cartRouter.use((req, res) => {
+cartRouter.use((_req, res) => {
     res.status(404).json({
         success: false,
         message: 'Route not found'

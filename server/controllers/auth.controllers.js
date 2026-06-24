@@ -58,8 +58,6 @@ export const validateUserRegistration = async (req, res) => {
 export const login = async (req, res) => {
     try {
         const user = req.user 
-
-
         const token = await generateJWTToken(user._id)
 
         res.cookie('token', token, cookieConfig)

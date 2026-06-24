@@ -5,7 +5,7 @@ dotenv.config()
 
 const db = process.env.MONGO_URL
 
-const dbCOnnect = async() => {
+const dbConnect = async() => {
     try {
         await mongoose.connect(db)
         console.log('DB connected successfully');
@@ -15,5 +15,5 @@ const dbCOnnect = async() => {
     }
 }
 
-dbCOnnect()
-export default dbCOnnect
+dbConnect()
+export default dbConnect

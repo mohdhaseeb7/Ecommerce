@@ -3,7 +3,7 @@ export const validate = (schema) => {
         const result = schema.safeParse(req.body)
         
         if(!result.success){
-            res.status(400).send({
+           return  res.status(400).send({
                 success: false,
                 error: result.error.flatten()
             })
