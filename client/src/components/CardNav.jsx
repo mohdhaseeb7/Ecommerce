@@ -134,14 +134,14 @@ const CardNav = ({
 
   return (
     <div
-      className={`card-nav-container absolute left-1/2 -translate-x-1/2 w-[90%] max-w-500 z-99 top-[1.2em] md:top-[2em]  ${className}`}
+      className={`card-nav-container fixed top-0 left-0 w-full z-99 ${className}`}
     >
       <nav
         ref={navRef}
-        className={`card-nav ${isExpanded ? 'open' : ''} block h-15 p-0 rounded-xl shadow-md relative overflow-hidden will-change-[height] transition-height duration-100 ease-linear`}
+        className={`card-nav ${isExpanded ? 'open' : ''} block h-15 p-0 rounded-none border-b-2 border-[#FF1E00] shadow-md relative overflow-hidden will-change-[height] transition-height duration-100 ease-linear`}
         style={{ backgroundColor: baseColor }}
       >
-        <div className="card-nav-top absolute inset-x-0 top-0 h-15 flex items-center justify-between p-2 pl-[1.1rem] z-2">
+        <div className="card-nav-top absolute inset-x-0 top-0 h-15 flex items-center justify-between px-6 md:px-12 py-2 z-2">
           <div
             className={`hamburger-menu ${isHamburgerOpen ? 'open' : ''} group h-full flex flex-col items-center justify-center cursor-pointer gap-1.5 order-2 md:order-0`}
             onClick={toggleMenu}
@@ -163,7 +163,7 @@ const CardNav = ({
           </div>
 
           <div className="logo-container flex items-center md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 order-1 md:order-0">
-            <img src="https://res.cloudinary.com/dkweq1to3/image/upload/q_auto/f_auto/v1781264795/1_znkj18.png" alt={logoAlt} className="h-15 w-auto bg-white px-4 logo"/>
+            <img src="https://res.cloudinary.com/dkweq1to3/image/upload/v1782300168/ChatGPT_Image_Jun_24_2026_04_51_01_PM_kvtfmm.png" alt={logoAlt} className="h-50 w-auto px-4 logo"/>
           </div>
 
           <button
@@ -176,7 +176,7 @@ const CardNav = ({
         </div>
 
         <div
-          className={`card-nav-content absolute left-0 right-0 top-15 bottom-0 p-2 flex flex-col items-stretch gap-2 justify-start z-1${
+          className={`card-nav-content absolute left-0 right-0 top-15 bottom-0 px-6 pb-4 md:px-12 md:pb-6 flex flex-col items-stretch gap-2 justify-start z-1 ${
             isExpanded ? 'visible pointer-events-auto' : 'invisible pointer-events-none'
           } md:flex-row md:items-end md:gap-3`}
           aria-hidden={!isExpanded}
